@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Super App · Bagian Umum Setda Ngawi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream-light: #F5EFE2;
+      --cream-mid:   #EDE2CC;
+      --cream-card:  #EAD9BE;
+      --tan:         #C4A882;
+      --brown:       #8B6B47;
+      --brown-dark:  #4A3728;
+      --border:      #D8C9AE;
+      --text-main:   #3A2B1E;
+      --text-muted:  #7A6148;
+      --white:       #FBF7EF;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream-light);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─── HEADER / HERO ─── */
+    header {
+      background: var(--brown-dark);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Batik-inspired corner ornament */
+    header::before {
+      content: '';
+      position: absolute;
+      top: -40px; left: -40px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(196,168,130,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; right: -40px;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, rgba(196,168,130,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 32px 40px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-text { flex: 1; }
+
+    .header-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--tan);
+      margin-bottom: 8px;
+    }
+
+    .header-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 700;
+      color: var(--cream-light);
+      line-height: 1.25;
+    }
+
+    .header-subtitle {
+      font-size: 13px;
+      color: var(--tan);
+      margin-top: 6px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    /* Decorative divider strip */
+    .divider-strip {
+      height: 6px;
+      background: linear-gradient(90deg, var(--brown) 0%, var(--tan) 50%, var(--brown) 100%);
+    }
+
+    /* ─── INTRO TEXT ─── */
+    .intro {
+      max-width: 960px;
+      margin: 40px auto 0;
+      padding: 0 32px;
+      text-align: center;
+    }
+
+    .intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--brown-dark);
+      margin-bottom: 8px;
+    }
+
+    .intro p {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ─── ORNAMENTAL RULE ─── */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 960px;
+      margin: 32px auto 0;
+      padding: 0 32px;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .ornament-rule span {
+      font-size: 18px;
+      color: var(--tan);
+      line-height: 1;
+    }
+
+    /* ─── APP GRID ─── */
+    .app-grid {
+      max-width: 960px;
+      margin: 36px auto 60px;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .app-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 28px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brown), var(--tan));
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 36px rgba(74, 55, 40, 0.13);
+      border-color: var(--tan);
+    }
+    .app-card:hover::before { opacity: 1; }
+
+    .app-card:active { transform: translateY(-2px); }
+
+    /* Icon container */
+    .app-icon {
+      width: 72px;
+      height: 72px;
+      background: var(--cream-card);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      transition: background 0.22s ease;
+    }
+    .app-card:hover .app-icon {
+      background: var(--cream-mid);
+    }
+
+    .app-icon svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .app-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brown);
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 8px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .app-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin-bottom: 10px;
+    }
+
+    .app-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .app-cta {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brown);
+      letter-spacing: 0.04em;
+      transition: gap 0.18s ease;
+    }
+    .app-card:hover .app-cta { gap: 10px; }
+    .app-cta svg { width: 14px; height: 14px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      margin-top: auto;
+      background: var(--brown-dark);
+      padding: 20px 32px;
+      text-align: center;
+    }
+    footer p {
+      font-size: 12px;
+      color: var(--tan);
+      letter-spacing: 0.03em;
+    }
+    footer span { color: var(--cream-card); font-weight: 500; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 680px) {
+      .app-grid { grid-template-columns: 1fr; gap: 16px; }
+      .header-inner { padding: 32px 20px 28px; gap: 18px; }
+      .intro, .ornament-rule, .app-grid { padding: 0 20px; }
+
+    }
+    @media (max-width: 900px) and (min-width: 681px) {
+      .app-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .app-card, .app-cta { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HEADER ─── -->
+  <header>
+    <div class="header-inner">
+
+      <div class="header-text">
+        <p class="header-eyebrow">Sekretariat Daerah Kabupaten Ngawi</p>
+        <h1 class="header-title">Super App<br>Bagian Umum</h1>
+        <p class="header-subtitle">Portal Terpadu Layanan &amp; Sistem Informasi</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="divider-strip"></div>
+
+  <!-- ─── INTRO ─── -->
+  <section class="intro">
+    <h2>Pilih Aplikasi</h2>
+    <p>Akses seluruh sistem informasi Bagian Umum Setda Ngawi dari satu portal. Klik kartu di bawah untuk membuka aplikasi yang diinginkan.</p>
+  </section>
+
+  <div class="ornament-rule"><span>✦</span></div>
+
+  <!-- ─── APP LAUNCHER GRID ─── -->
+  <main class="app-grid">
+
+    <!-- SODA -->
+    <a class="app-card" href="https://umumngawi.github.io/soda/" target="_blank" rel="noopener">
+      <div class="app-icon">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Document stack icon -->
+          <rect x="6" y="10" width="20" height="22" rx="2" fill="#C4A882" opacity="0.4"/>
+          <rect x="9" y="7" width="20" height="22" rx="2" fill="#C4A882" opacity="0.6"/>
+          <rect x="12" y="4" width="20" height="22" rx="2" fill="#8B6B47"/>
+          <line x1="17" y1="11" x2="27" y2="11" stroke="#F2EAD9" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="17" y1="15" x2="27" y2="15" stroke="#F2EAD9" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="17" y1="19" x2="23" y2="19" stroke="#F2EAD9" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Checkmark badge -->
+          <circle cx="14" cy="22" r="6" fill="#4A3728"/>
+          <polyline points="11,22 13,24.5 17,19.5" stroke="#C4A882" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="app-badge">SODA</span>
+      <div class="app-name">SODA</div>
+      <p class="app-desc">Sistem Operasional Dokumen dan Arsip — pengelolaan surat, dokumen, dan kearsipan Bagian Umum.</p>
+      <span class="app-cta">
+        Buka Aplikasi
+        <svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
+    <!-- SIPIRANG -->
+    <a class="app-card" href="https://sipirang.ngawikab.go.id/dashboard" target="_blank" rel="noopener">
+      <div class="app-icon">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Car/vehicle icon -->
+          <rect x="4" y="14" width="28" height="12" rx="3" fill="#8B6B47"/>
+          <path d="M8 14l4-6h12l4 6" fill="#C4A882"/>
+          <!-- Windows -->
+          <rect x="10" y="10" width="6" height="5" rx="1" fill="#F2EAD9" opacity="0.7"/>
+          <rect x="20" y="10" width="6" height="5" rx="1" fill="#F2EAD9" opacity="0.7"/>
+          <!-- Wheels -->
+          <circle cx="11" cy="26" r="4" fill="#4A3728"/>
+          <circle cx="11" cy="26" r="2" fill="#C4A882"/>
+          <circle cx="25" cy="26" r="4" fill="#4A3728"/>
+          <circle cx="25" cy="26" r="2" fill="#C4A882"/>
+          <!-- Grill -->
+          <rect x="28" y="17" width="3" height="6" rx="1" fill="#C4A882" opacity="0.6"/>
+        </svg>
+      </div>
+      <span class="app-badge">SIPIRANG</span>
+      <div class="app-name">SIPIRANG</div>
+      <p class="app-desc">Sistem Informasi Pengelolaan Kendaraan Dinas — monitoring dan administrasi kendaraan operasional.</p>
+      <span class="app-cta">
+        Buka Aplikasi
+        <svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
+    <!-- LARAS -->
+    <a class="app-card" href="https://umumngawi.github.io/applaras/" target="_blank" rel="noopener">
+      <div class="app-icon">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Calendar icon -->
+          <rect x="4" y="8" width="28" height="24" rx="3" fill="#8B6B47"/>
+          <rect x="4" y="8" width="28" height="9" rx="3" fill="#4A3728"/>
+          <rect x="4" y="14" width="28" height="3" fill="#4A3728"/>
+          <!-- Calendar pins -->
+          <rect x="10" y="5" width="3" height="6" rx="1.5" fill="#C4A882"/>
+          <rect x="23" y="5" width="3" height="6" rx="1.5" fill="#C4A882"/>
+          <!-- Grid dots -->
+          <circle cx="11" cy="22" r="1.5" fill="#C4A882"/>
+          <circle cx="18" cy="22" r="1.5" fill="#F2EAD9"/>
+          <circle cx="25" cy="22" r="1.5" fill="#C4A882"/>
+          <circle cx="11" cy="28" r="1.5" fill="#C4A882"/>
+          <circle cx="18" cy="28" r="1.5" fill="#C4A882"/>
+          <!-- Highlight on active date -->
+          <circle cx="18" cy="22" r="4" fill="#C4A882" opacity="0.25"/>
+        </svg>
+      </div>
+      <span class="app-badge">LARAS</span>
+      <div class="app-name">LARAS</div>
+      <p class="app-desc">Layanan Agenda, Rencana, Aktivitas, dan Sinkronisasi — penjadwalan dan manajemen agenda pegawai.</p>
+      <span class="app-cta">
+        Buka Aplikasi
+        <svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
+  </main>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <p><span>Bagian Umum · Sekretariat Daerah Kabupaten Ngawi</span> &nbsp;|&nbsp; Portal Internal © 2025</p>
+  </footer>
+
+</body>
+</html>
